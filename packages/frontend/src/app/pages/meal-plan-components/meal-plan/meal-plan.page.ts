@@ -44,6 +44,7 @@ import type { MealPlanItemSummary } from "@recipesage/prisma";
 import { Title } from "@angular/platform-browser";
 import { SHARED_UI_IMPORTS } from "../../../providers/shared-ui.provider";
 import { IS_NATIVE_IOS } from "../../../utils/isNativeIOS";
+import { createUuid } from "../../../utils/createUuid";
 import {
   IonHeader,
   IonToolbar,
@@ -373,7 +374,7 @@ export class MealPlanPage {
   async _addItems(items: MealPlanItemDraft[]) {
     if (items.length === 0) return;
 
-    const reference = crypto.randomUUID();
+    const reference = createUuid();
     this.reference = reference;
 
     const result =
@@ -484,7 +485,7 @@ export class MealPlanPage {
     const item = data?.items?.[0];
     if (!item) return;
 
-    const reference = crypto.randomUUID();
+    const reference = createUuid();
     this.reference = reference;
     const result =
       await this.serverActionsService.mealPlans.updateMealPlanItems({
@@ -900,7 +901,7 @@ export class MealPlanPage {
       })
       .flat();
 
-    const reference = crypto.randomUUID();
+    const reference = createUuid();
     this.reference = reference;
     const result =
       await this.serverActionsService.mealPlans.updateMealPlanItems({
@@ -936,7 +937,7 @@ export class MealPlanPage {
       })
       .flat();
 
-    const reference = crypto.randomUUID();
+    const reference = createUuid();
     this.reference = reference;
     const result =
       await this.serverActionsService.mealPlans.createMealPlanItems({
@@ -954,7 +955,7 @@ export class MealPlanPage {
       .map((day) => this.getItemsOnDay(day).map((item) => item.id))
       .flat();
 
-    const reference = crypto.randomUUID();
+    const reference = createUuid();
     this.reference = reference;
     const result =
       await this.serverActionsService.mealPlans.deleteMealPlanItems({

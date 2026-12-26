@@ -28,6 +28,7 @@ import type {
 } from "@recipesage/prisma";
 import { ServerActionsService } from "../../../services/server-actions.service";
 import { createBusyState } from "../../../utils/createBusyState";
+import { createUuid } from "../../../utils/createUuid";
 import { preventPopoverBackdropDismissWhileBusy } from "../../../utils/preventPopoverBackdropDismissWhileBusy";
 import {
   PrintTokenService,
@@ -272,7 +273,7 @@ export class ShoppingListPopoverPage implements OnInit {
 
   async _deleteList() {
     const response = await this.deleting.run(() => {
-      const reference = crypto.randomUUID();
+      const reference = createUuid();
       this.setReference?.(reference);
 
       return this.isOwner

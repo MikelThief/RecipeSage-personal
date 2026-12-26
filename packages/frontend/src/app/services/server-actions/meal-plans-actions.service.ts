@@ -7,6 +7,7 @@ import {
 } from "@recipesage/util/shared";
 
 import { ErrorHandlers } from "../http-error-handler.service";
+import { createUuid } from "../../utils/createUuid";
 import {
   ActionsBase,
   RefreshableSignal,
@@ -213,7 +214,7 @@ export class MealPlansActionsService extends ActionsBase {
             : null;
 
           await transaction.store.put({
-            id: crypto.randomUUID(),
+            id: createUuid(),
             mealPlanId: input.mealPlanId,
             title: item.title,
             notes: item.notes ?? "",
@@ -247,7 +248,7 @@ export class MealPlansActionsService extends ActionsBase {
         transaction.commit();
         await transaction.done;
         return {
-          reference: crypto.randomUUID(),
+          reference: createUuid(),
         };
       },
       errorHandlers,
@@ -312,7 +313,7 @@ export class MealPlansActionsService extends ActionsBase {
         transaction.commit();
         await transaction.done;
         return {
-          reference: crypto.randomUUID(),
+          reference: createUuid(),
         };
       },
       errorHandlers,
@@ -399,7 +400,7 @@ export class MealPlansActionsService extends ActionsBase {
         transaction.commit();
         await transaction.done;
         return {
-          reference: crypto.randomUUID(),
+          reference: createUuid(),
         };
       },
       errorHandlers,

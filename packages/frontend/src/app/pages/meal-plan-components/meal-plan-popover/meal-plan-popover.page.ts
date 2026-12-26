@@ -24,6 +24,7 @@ import {
 import { ICalMealPlanModalPage } from "../ical-meal-plan-modal/ical-meal-plan-modal.page";
 import { ServerActionsService } from "../../../services/server-actions.service";
 import { createBusyState } from "../../../utils/createBusyState";
+import { createUuid } from "../../../utils/createUuid";
 import { preventPopoverBackdropDismissWhileBusy } from "../../../utils/preventPopoverBackdropDismissWhileBusy";
 import { UpdateMealPlanModalPage } from "../update-meal-plan-modal/update-meal-plan-modal.page";
 import { SHARED_UI_IMPORTS } from "../../../providers/shared-ui.provider";
@@ -276,7 +277,7 @@ export class MealPlanPopoverPage implements OnInit {
 
   async _deleteMealPlan() {
     const result = await this.deleting.run(() => {
-      const reference = crypto.randomUUID();
+      const reference = createUuid();
       this.setReference?.(reference);
 
       return this.isOwner

@@ -31,6 +31,7 @@ import { Title } from "@angular/platform-browser";
 import { SHARED_UI_IMPORTS } from "../../../providers/shared-ui.provider";
 import { IS_NATIVE_IOS } from "../../../utils/isNativeIOS";
 import { createBusyState } from "../../../utils/createBusyState";
+import { createUuid } from "../../../utils/createUuid";
 import { ShoppingListItemComponent } from "../../../components/shopping-list-item/shopping-list-item.component";
 import { ShoppingListGroupComponent } from "../../../components/shopping-list-group/shopping-list-group.component";
 import { NullStateComponent } from "../../../components/null-state/null-state.component";
@@ -317,7 +318,7 @@ export class ShoppingListPage {
       return this.removeItems(items);
     }
 
-    const reference = crypto.randomUUID();
+    const reference = createUuid();
     this.reference = reference;
 
     const response =
@@ -346,7 +347,7 @@ export class ShoppingListPage {
   ) {
     if (!this.shoppingList()) return;
 
-    const reference = crypto.randomUUID();
+    const reference = createUuid();
     this.reference = reference;
 
     const response =
@@ -366,7 +367,7 @@ export class ShoppingListPage {
   async retitleItems(items: ShoppingListItemSummary[], title: string) {
     if (!this.shoppingList()) return;
 
-    const reference = crypto.randomUUID();
+    const reference = createUuid();
     this.reference = reference;
 
     const response =
@@ -446,7 +447,7 @@ export class ShoppingListPage {
     const createResponse = await this._createItemsInList(items, destination.id);
     if (!createResponse) return;
 
-    const reference = crypto.randomUUID();
+    const reference = createUuid();
     this.reference = reference;
 
     const deleteResponse =
@@ -550,7 +551,7 @@ export class ShoppingListPage {
     if (!this.shoppingList()) return;
     if (!items.length) return;
 
-    const reference = crypto.randomUUID();
+    const reference = createUuid();
     this.reference = reference;
 
     const response =
@@ -609,7 +610,7 @@ export class ShoppingListPage {
 
     if (sanitizedItems.length === 0) return;
 
-    const reference = crypto.randomUUID();
+    const reference = createUuid();
     this.reference = reference;
 
     const response =
